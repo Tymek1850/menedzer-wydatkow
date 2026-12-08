@@ -1,7 +1,8 @@
 import operacje
 import raporty
+import baza
 def main():
-    wydatki = []
+    wydatki = baza.wczytaj_wydatki()
 
     while True:
         print("=== MENEDŻER WYDATKÓW ===")
@@ -16,6 +17,7 @@ def main():
 
         if wybor == "1":
             operacje.dodaj_wydatek(wydatki)
+            baza.zapisz_wydatki(wydatki)
         elif wybor == "2":
             operacje.pokaz_wydatki(wydatki)
         elif wybor == "3":
