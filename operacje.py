@@ -46,3 +46,27 @@ def pokaz_wydatki(lista_wydatkow):
     for wydatek in lista_wydatkow:
         print(f"{wydatek['nazwa']} | {wydatek['kwota']:.2f} zł | Kategoria: {wydatek['kategoria']}")
     print()
+def przygotuj_wydatek(nazwa, kwota_tekst, kategoria):
+    nazwa_czyszczona = nazwa.strip()
+    kategoria_czyszczona = kategoria.strip()
+    kwota_czyszczona = kwota_tekst.strip().replace(",", ".")
+
+    if not nazwa_czyszczona:
+        raise ValueError("Produkt musi mieć nazwę! Nazwa nie może być pusta!")
+
+    try:
+        kwota = float(kwota_czyszczona)
+    except ValueError:
+        raise ValueError("Niepoprawna kwota (np. wpisz 19.99 albo 19,99).")
+
+    if kwota <= 0:
+        raise ValueError("Kwota musi być większa od 0!")
+
+    if not kategoria_czyszczona:
+        raise ValueError("Produkt musi mieć kategorię! Kategoria nie może być pusta!")
+
+    return {
+        "nazwa": nazwa_czyszczona,
+        "kwota": kwota,
+        "kategoria": kategoria_czyszczona,
+    }
