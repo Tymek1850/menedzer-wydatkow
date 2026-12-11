@@ -15,7 +15,7 @@ def wczytaj_kwote():
             print("To nie jest poprawna forma zapisania liczby. Spróbuj ponownie (np. 19.99 albo 19,99).")
             continue
         if kwota <= 0:
-            print("Kwota nie może być równa 0")
+            print("Kwota musi być większa od 0")
             continue
         return kwota
 
