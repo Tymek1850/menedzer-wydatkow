@@ -9,9 +9,11 @@ Prosta aplikacja konsolowa napisana w Pythonie służąca do śledzenia codzienn
 * Filtrowanie i sumowanie wydatków według kategorii
 
 ## Struktura projektu
-* "main.py" - główny plik zarządzający menu i przepływem programu
+* "main.py" - główny plik zarządzający menu i działaniem programu
 * "operacje.py" - funkcje odpowiedzialne za dodawanie i wyświetlanie danych
 * "raporty.py" - logika obliczeń i podsumowań
+* "baza.py" - odpowiada za zapisywanie wydatków 
+* "gui.py" - tworzy interfejs graficzny
 
 ## Jak uruchomić?
 1. Upewnij się, że masz zainstalowanego Pythona w wersji 3 lub nowszej.
