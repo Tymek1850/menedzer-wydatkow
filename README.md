@@ -18,5 +18,5 @@ Prosta aplikacja konsolowa napisana w Pythonie służąca do śledzenia codzienn
 2. Pobierz pliki projektu do jakiegoś folderu.
 3. Otwórz terminal w tym folderze i wpisz:
 ```bash
-py main.py
+py gui.py
 ```
