@@ -2,13 +2,11 @@ import customtkinter as ctk
 from baza import zapisz_wydatki, wczytaj_wydatki
 from operacje import przygotuj_wydatek
 from raporty import policz_sume, podsumowanie_kategorii
+from tkinter import messagebox
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
-
-# --- FUNKCJE ---
-# [NOWE] dodany opcjonalny filtr_kategorii=None oraz numeracja 1, 2, 3...
 def odswiez_widok(filtr_kategorii=None):
     wydatki = wczytaj_wydatki()
     if filtr_kategorii:
@@ -32,8 +30,6 @@ def odswiez_widok(filtr_kategorii=None):
     suma = policz_sume(wydatki)
     etykieta_suma.configure(text=f"Suma widocznych wydatków: {suma:.2f} zł")
 
-
-# [ZMIENIONE] dodane event=None, żeby działało też po wciśnięciu Enter
 def dodaj_klikniete(event=None):
     nazwa = pole_nazwa.get()
     kwota_tekst = pole_kwota.get()
@@ -55,8 +51,6 @@ def dodaj_klikniete(event=None):
     pole_kategoria.delete(0, "end")
     odswiez_widok()
 
-
-# [NOWE] usuwanie wybranego numeru pozycji z listy
 def usun_klikniete():
     tekst_nr = pole_usun_nr.get().strip()
     wydatki = wczytaj_wydatki()
@@ -77,8 +71,6 @@ def usun_klikniete():
     etykieta_status.configure(text=f"Usunięto pozycję nr {nr}.", text_color="lightgreen")
     odswiez_widok()
 
-
-# [NOWE] filtrowanie i reset filtra
 def filtruj_klikniete():
     kategoria = pole_filtr.get().strip()
     odswiez_widok(kategoria if kategoria else None)
@@ -88,14 +80,41 @@ def pokaz_wszystkie_klikniete():
     pole_filtr.delete(0, "end")
     odswiez_widok()
 
-
-# [NOWE] przełącznik motywu jasny/ciemny
 def zmien_motyw():
     if przelacznik_motywu.get() == 1:
         ctk.set_appearance_mode("light")
     else:
         ctk.set_appearance_mode("dark")
 
+def reset_fabryczny_klikniete():
+  potwierdz = messagebox.askyesno(
+      title="Reset do ustawień fabrycznych",
+      message=(
+          "Czy na pewno usunąć wszystkie wydatki i przywrócić ustawienia"
+          " fabryczne?"
+      ),
+  )
+  if not potwierdz:
+    return
+
+  zapisz_wydatki([])
+
+  pole_nazwa.delete(0, "end")
+  pole_kwota.delete(0, "end")
+  pole_kategoria.delete(0, "end")
+  pole_szukaj_kat.delete(0, "end")
+  pole_filtr.delete(0, "end")
+  pole_usun_nr.delete(0, "end")
+
+  etykieta_kat.configure(text="")
+  etykieta_status.configure(
+      text="Przywrócono ustawienia fabryczne.", text_color="lightgreen"
+  )
+
+  ctk.set_appearance_mode("dark")
+  przelacznik_motywu.deselect()
+
+  odswiez_widok()
 
 def podsumuj_kategorie_klikniete():
     szukana = pole_szukaj_kat.get().strip()
@@ -110,17 +129,13 @@ def podsumuj_kategorie_klikniete():
         text_color="lightblue",
     )
 
-
-# --- BUDOWA OKNA ---
 app = ctk.CTk()
-app.title("Menedżer wydatków v2.0.0")
+app.title("Menedżer wydatków v2.2.0")
 app.geometry("700x820")
 
-# [NOWE] przełącznik motywu na górze
 przelacznik_motywu = ctk.CTkSwitch(app, text="Jasny motyw", command=zmien_motyw)
 przelacznik_motywu.pack(pady=(12, 2))
 
-# --- Sekcja 1: Dodawanie wydatku ---
 etykieta_tytul = ctk.CTkLabel(app, text="Nowy wydatek", font=("Arial", 18, "bold"))
 etykieta_tytul.pack(pady=(8, 4))
 
@@ -133,7 +148,6 @@ pole_kwota.pack(pady=4)
 pole_kategoria = ctk.CTkEntry(app, placeholder_text="Kategoria", width=340)
 pole_kategoria.pack(pady=4)
 
-# [NOWE] Enter w polach formularza wywołuje dodawanie
 pole_nazwa.bind("<Return>", dodaj_klikniete)
 pole_kwota.bind("<Return>", dodaj_klikniete)
 pole_kategoria.bind("<Return>", dodaj_klikniete)
@@ -144,7 +158,6 @@ przycisk_dodaj.pack(pady=6)
 etykieta_status = ctk.CTkLabel(app, text="", font=("Arial", 13))
 etykieta_status.pack(pady=2)
 
-# --- Sekcja 2: Podsumowanie kategorii ---
 etykieta_kat_naglowek = ctk.CTkLabel(app, text="Podsumowanie dla kategorii", font=("Arial", 15, "bold"))
 etykieta_kat_naglowek.pack(pady=(8, 4))
 
@@ -157,7 +170,6 @@ przycisk_kat.pack(pady=4)
 etykieta_kat = ctk.CTkLabel(app, text="", font=("Arial", 13))
 etykieta_kat.pack(pady=2)
 
-# --- Sekcja 3: Filtrowanie, suma i lista wydatków ---
 pole_filtr = ctk.CTkEntry(app, placeholder_text="Filtruj listę po kategorii", width=260)
 pole_filtr.pack(pady=(8, 4))
 
@@ -179,12 +191,25 @@ etykieta_suma.pack(pady=(6, 4))
 pole_lista = ctk.CTkTextbox(app, width=620, height=170, state="disabled")
 pole_lista.pack(pady=4)
 
-# [NOWE] usuwanie pozycji po numerze
 pole_usun_nr = ctk.CTkEntry(app, placeholder_text="Nr pozycji do usunięcia", width=220)
 pole_usun_nr.pack(pady=(6, 4))
 
 przycisk_usun = ctk.CTkButton(app, text="Usuń pozycję", command=usun_klikniete)
 przycisk_usun.pack(pady=4)
+
+przycisk_reset = ctk.CTkButton(
+    app,
+    text="Reset fabryczny",
+    fg_color="firebrick",
+    hover_color="darkred",
+    command=reset_fabryczny_klikniete,
+)
+przycisk_reset.pack(pady=(6, 2))
+
+przycisk_wyjdz = ctk.CTkButton(
+    app, text="Wyjdź", fg_color="gray30", hover_color="gray20", command=app.destroy
+)
+przycisk_wyjdz.pack(pady=(8, 14))
 
 przycisk_wyjdz = ctk.CTkButton(
     app, text="Wyjdź", fg_color="gray30", hover_color="gray20", command=app.destroy
