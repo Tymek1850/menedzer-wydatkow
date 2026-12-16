@@ -1,6 +1,6 @@
 # Menedżer Wydatków (CLI)
 
-Prosta aplikacja konsolowa napisana w Pythonie służąca do śledzenia codziennych wydatków i podsumowywania budżetu.
+Prosta aplikacja napisana w pythonie służąca do podliczania i zapisywania wydatków.
 
 ## Funkcjonalności
 * Dodawanie nowych wydatków (nazwa, kwota, kategoria)
